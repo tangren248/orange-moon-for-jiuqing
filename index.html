@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>橙月 Orange Moon · 2008 — For 久晴</title>
+    <meta name="description" content="方大同《橙月 Orange Moon》(2008) 专属 3D 赛博圣诞树 · Edition for 久晴" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Great+Vibes&family=Montserrat:wght@200;300;400&family=Noto+Serif+SC:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./index-DZ0mQoWs.js"></script>
+    <link rel="modulepreload" crossorigin href="./three-cLrIc8-4.js">
+    <link rel="stylesheet" crossorigin href="./index-CcWB5-44.css">
+  </head>
+  <body>
+    <!-- Fullscreen 3D WebGL Canvas -->
+    <div id="canvas-container" aria-label="橙月 Orange Moon 2008 赛博圣诞树 For 久晴"></div>
+
+    <!-- Act 1 Whisper Subtitle beneath "Merry Christmas" Particle Calligraphy -->
+    <div id="act1-subtitle" class="act1-subtitle" aria-hidden="true">For 久晴</div>
+
+    <!-- Subtle 3D Hover Tooltip -->
+    <div id="hover-tooltip" class="hover-tooltip" aria-hidden="true"></div>
+
+    <!-- Whisper Toast -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- Opening Unboxing Ritual Overlay -->
+    <section id="unbox-overlay" class="unbox-overlay">
+      <div class="unbox-inner">
+        <p class="unbox-catalog">WARNER MUSIC · 2008.12.19</p>
+
+        <div class="vinyl-showcase" id="unbox-vinyl-trigger" title="点击拆封礼物">
+          <div class="vinyl-disc-peek">
+            <div class="vinyl-grooves"></div>
+            <div class="vinyl-center-label">
+              <span class="vinyl-spindle-hole"></span>
+            </div>
+          </div>
+          <div class="album-sleeve">
+            <img src="./album-03.jpg" alt="方大同 橙月 Orange Moon 2008 专辑封面" />
+            <div class="sleeve-sheen"></div>
+          </div>
+        </div>
+
+        <div class="unbox-lockup">
+          <span class="unbox-zh">橙月</span>
+          <h1 class="unbox-en">
+            <span class="big-o">O</span>RAN<span class="big-g">G</span><span class="small-e">e</span>
+            <span class="moon-row">MOON</span>
+          </h1>
+        </div>
+        <p class="unbox-meta">2008 · FOR 久晴</p>
+        <p class="unbox-sub">
+          方大同 2008 年《橙月》的 12 首冬日暖阳旋律，内含《Singalongsong》与《三人游》完整版。<br />
+          点击树上任意一颗琉璃小橘子，整棵树将化作瓣瓣分明的发光粒子橙。
+        </p>
+
+        <button id="unbox-btn" class="unbox-btn" type="button">
+          拆封礼物 · 点亮橙月
+        </button>
+      </div>
+    </section>
+
+    <!-- Frameless Editorial HUD (fades in smoothly after Act 1 Merry Christmas intro) -->
+    <div id="hud" class="hud hidden">
+      <header class="hud-top">
+        <div class="brand">
+          <div class="brand-zh">橙月</div>
+          <div class="brand-en">
+            <span class="brand-line1"><span class="big-o">O</span>RANG<span class="small-e">e</span></span>
+            <span class="brand-line2">MOON</span>
+          </div>
+          <div class="brand-sub">2008 · FOR 久晴</div>
+        </div>
+
+        <nav class="hud-nav" aria-label="导航">
+          <button id="btn-tracks" class="nav-link" type="button">Tracklist</button>
+          <button id="btn-letter" class="nav-link" type="button">Letter</button>
+          <button id="btn-mode-toggle" class="nav-link" type="button">Orange</button>
+        </nav>
+      </header>
+
+      <footer class="hud-bottom">
+        <div id="lyric-wrap" class="lyric-wrap">
+          <p id="lyric-primary" class="lyric-primary">一人留，两人疚，三人游</p>
+          <p id="lyric-secondary" class="lyric-secondary">悄悄的，远远的，或许舍不得</p>
+        </div>
+
+        <div class="track-line">
+          <button id="btn-prev" class="mini-ctrl" type="button" aria-label="上一首" title="上一首">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
+              <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z" />
+            </svg>
+          </button>
+
+          <button id="track-meta-trigger" class="track-meta-text" type="button" title="打开曲目表">
+            <span id="player-num" class="track-num-inline">07</span>
+            <span id="player-title" class="track-title-inline">三人游</span>
+            <span class="track-dash">—</span>
+            <span class="track-artist-inline">方大同</span>
+            <span id="player-badge" class="track-full-badge">完整版</span>
+          </button>
+
+          <button id="btn-play" class="mini-ctrl play-ctrl" type="button" aria-label="播放或暂停" title="播放 / 暂停">
+            <svg id="icon-play" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" style="display:none">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            <svg id="icon-pause" viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+              <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+            </svg>
+          </button>
+
+          <button id="btn-next" class="mini-ctrl" type="button" aria-label="下一首" title="下一首">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
+              <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" />
+            </svg>
+          </button>
+
+          <button id="btn-mute" class="mini-ctrl" type="button" aria-label="静音切换" title="静音">
+            <svg id="icon-vol" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+            </svg>
+            <svg id="icon-muted" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" style="display:none">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="22" y1="9" x2="16" y2="15" />
+              <line x1="16" y1="9" x2="22" y2="15" />
+            </svg>
+          </button>
+        </div>
+
+        <div id="seek-bar" class="hairline-progress" role="slider" aria-label="播放进度">
+          <div id="seek-fill" class="hairline-fill"></div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Minimal Liner-Notes Tracklist Drawer -->
+    <aside id="track-drawer" class="drawer" aria-hidden="true">
+      <div class="drawer-backdrop" id="drawer-backdrop"></div>
+      <div class="drawer-panel">
+        <div class="drawer-head">
+          <div class="drawer-album-row">
+            <img src="./album-03.jpg" alt="橙月 封面" class="drawer-cover" />
+            <div>
+              <p class="drawer-catalog">ORANGE MOON · 2008.12.19</p>
+              <h2 class="drawer-title">橙月</h2>
+              <p class="drawer-edition">EDITION FOR 久晴 · <span id="lit-counter">1 / 12</span></p>
+            </div>
+          </div>
+          <button id="drawer-close" class="minimal-close" type="button" aria-label="关闭">✕</button>
+        </div>
+
+        <ul id="track-list" class="track-list"></ul>
+
+        <div class="drawer-foot">
+          <span id="source-status">当前播放：完整版珍藏音频</span>
+          <span class="drawer-tip">· 点击单曲右侧 ↑ 可替换本地完整音频</span>
+        </div>
+      </div>
+    </aside>
+
+    <input id="local-audio-input" type="file" accept="audio/*" hidden />
+
+    <!-- Minimal Editorial Letter Modal for 久晴 -->
+    <div id="letter-modal" class="modal" aria-hidden="true">
+      <div class="modal-backdrop" id="letter-backdrop"></div>
+      <div class="letter-card" role="dialog" aria-modal="true" aria-labelledby="letter-salutation">
+        <button id="letter-close" class="minimal-close letter-close" type="button" aria-label="关闭信件">✕</button>
+
+        <div class="letter-head">
+          <img src="./album-03.jpg" alt="橙月 Orange Moon 2008" class="letter-cover" />
+          <div>
+            <p id="letter-eyebrow" class="letter-eyebrow"></p>
+            <h2 id="letter-salutation" class="letter-salutation"></h2>
+          </div>
+        </div>
+
+        <div id="letter-body" class="letter-body"></div>
+        <blockquote id="letter-quote" class="letter-quote"></blockquote>
+
+        <div class="letter-foot">
+          <div>
+            <p id="letter-signature" class="letter-signature"></p>
+            <p id="letter-tag" class="letter-tag"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>
